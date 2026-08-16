@@ -13,6 +13,8 @@ const ContactSection = () => {
         const name = formData.get('name');
         const email = formData.get('email');
         const message = formData.get('message');
+        const phone = formData.get('phone') || '';
+        const subject = formData.get('subject') || 'Portfolio Contact';
         
         if (!name || !email || !message) {
             setStatusMessage({ text: 'Please fill in all required fields.', type: 'error' });
@@ -22,11 +24,33 @@ const ContactSection = () => {
         setIsSubmitting(true);
         setStatusMessage({ text: '', type: '' });
 
+        const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+        const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+        const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+        const isEmailJsConfigured = serviceId && templateId && publicKey && 
+                                    !serviceId.includes('your_') && 
+                                    !templateId.includes('your_') && 
+                                    !publicKey.includes('your_');
+
+        if (!isEmailJsConfigured) {
+            // Fallback: send via mailto
+            const mailtoEmail = import.meta.env.VITE_CONTACT_EMAIL || 'tippanbhavani@gmail.com';
+            const body = `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nMessage:\n${message}`;
+            const mailtoUrl = `mailto:${mailtoEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            window.location.href = mailtoUrl;
+            setStatusMessage({ text: 'Redirecting to your email client to send the message...', type: 'success' });
+            formRef.current.reset();
+            setIsSubmitting(false);
+            return;
+        }
+
         emailjs.sendForm(
-            import.meta.env.VITE_EMAILJS_SERVICE_ID,
-            import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+            serviceId,
+            templateId,
             formRef.current,
-            import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+            publicKey
         )
         .then(() => {
             setStatusMessage({ text: 'Message sent successfully!', type: 'success' });
@@ -34,7 +58,20 @@ const ContactSection = () => {
         })
         .catch((error) => {
             console.error('EmailJS error:', error);
-            setStatusMessage({ text: 'Failed to send message. Please try again later.', type: 'error' });
+            // On failure, offer a mailto backup
+            const mailtoEmail = import.meta.env.VITE_CONTACT_EMAIL || 'tippanbhavani@gmail.com';
+            const body = `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nMessage:\n${message}`;
+            const mailtoUrl = `mailto:${mailtoEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            setStatusMessage({ 
+                text: (
+                    <span>
+                        Failed to send automatically. Please{' '}
+                        <a href={mailtoUrl} className="underline text-[#ccff00]">click here to send via email client</a>.
+                    </span>
+                ), 
+                type: 'error' 
+            });
         })
         .finally(() => {
             setIsSubmitting(false);
@@ -89,13 +126,13 @@ const ContactSection = () => {
                         {/* Email */}
                         <div className="hidden md:block">
                             <p className="text-gray-400 text-sm mb-2">Email:</p>
-                            <p className="text-xl tracking-wide">{import.meta.env.VITE_CONTACT_EMAIL || 'your.email@example.com'}</p>
+                            <p className="text-xl tracking-wide">{import.meta.env.VITE_CONTACT_EMAIL || 'tippanbhavani@gmail.com'}</p>
                         </div>
 
                         {/* Phone */}
                         <div className="hidden md:block">
                             <p className="text-gray-400 text-sm mb-2">Phone:</p>
-                            <p className="text-xl tracking-wide">{import.meta.env.VITE_PHONE_NUMBER}</p>
+                            <p className="text-xl tracking-wide">{import.meta.env.VITE_PHONE_NUMBER || '+91 93471 51681'}</p>
                         </div>
 
 
@@ -109,8 +146,7 @@ const ContactSection = () => {
                                         <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
                                     </svg>
                                 </a>
-                                {/* TODO: replace with your real LinkedIn URL */}
-                                <a href="#" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+                                <a href="https://www.linkedin.com/in/tippan-bhavani-lokesh-a2a1a734b" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
                                     <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                         <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
                                         <rect width="4" height="12" x="2" y="9"/>

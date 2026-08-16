@@ -1,8 +1,8 @@
 const Footer = () => {
-  const email = import.meta.env.VITE_CONTACT_EMAIL || 'your.email@example.com';
+  const email = import.meta.env.VITE_CONTACT_EMAIL || 'tippanbhavani@gmail.com';
 
   return (
-    <footer className="relative bg-black text-white py-12 px-6 md:px-16 h-screen flex flex-col justify-between overflow-hidden">
+    <footer className="relative bg-black text-white py-16 md:py-24 px-6 md:px-16 min-h-[50vh] md:min-h-[60vh] flex flex-col justify-between overflow-hidden">
       {/* Background Glow (CSS recreation of the original lime radial glow) */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <div
@@ -50,12 +50,11 @@ const Footer = () => {
         {/* Middle Section - Socials */}
         <div className="flex flex-wrap justify-between items-center py-6 border-t border-white/10 mb-4 text-sm md:text-lg font-medium">
           <a href="https://github.com/tippanbhavani29" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300 transition-colors">Github</a>
-          {/* TODO: add your real LinkedIn URL */}
-          <a href="#" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300 transition-colors">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/tippan-bhavani-lokesh-a2a1a734b" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300 transition-colors">LinkedIn</a>
         </div>
 
         {/* Huge Text Section */}
-        <div className="w-full text-center flex-1 flex items-center justify-center min-h-0">
+        <div className="w-full text-center flex-1 flex items-center justify-center min-h-0 py-8">
           <h1 className="text-[12vw] font-bold leading-none tracking-tighter" style={{ fontFamily: 'Inter, sans-serif' }}>
             BHAVANI
           </h1>
