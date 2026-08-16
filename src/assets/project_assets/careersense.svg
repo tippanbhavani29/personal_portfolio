@@ -1,0 +1,42 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#151515"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ccff00"/>
+      <stop offset="100%" stop-color="#5e7000"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg1)"/>
+  <g opacity="0.08" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="100" x2="800" y2="100"/>
+    <line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="400" x2="800" y2="400"/>
+  </g>
+  <!-- Career growth path -->
+  <polyline points="80,380 220,320 340,340 460,240 580,260 700,140" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.35"/>
+  <g fill="#ccff00">
+    <circle cx="80" cy="380" r="5"/>
+    <circle cx="220" cy="320" r="5"/>
+    <circle cx="340" cy="340" r="5"/>
+    <circle cx="460" cy="240" r="5"/>
+    <circle cx="580" cy="260" r="5"/>
+    <circle cx="700" cy="140" r="6" filter="url(#g)"/>
+  </g>
+  <!-- Resume / profile card -->
+  <g transform="translate(500,80)">
+    <rect width="220" height="280" rx="10" fill="#0d0d0d" stroke="#ffffff" stroke-opacity="0.15"/>
+    <circle cx="60" cy="55" r="24" fill="#2a2a2a"/>
+    <rect x="20" y="95" width="80" height="8" rx="4" fill="#3a3a3a"/>
+    <rect x="20" y="115" width="50" height="6" rx="3" fill="#2a2a2a"/>
+    <rect x="20" y="150" width="180" height="6" rx="3" fill="#242424"/>
+    <rect x="20" y="168" width="180" height="6" rx="3" fill="#242424"/>
+    <rect x="20" y="186" width="120" height="6" rx="3" fill="#242424"/>
+    <rect x="20" y="220" width="90" height="24" rx="12" fill="url(#bar)"/>
+  </g>
+  <text x="60" y="70" font-family="Arial, sans-serif" font-size="28" font-weight="900" fill="#ffffff" opacity="0.9">CareerSense</text>
+  <text x="60" y="100" font-family="Arial, sans-serif" font-size="16" fill="#ccff00" font-weight="700" letter-spacing="2">AI</text>
+</svg>

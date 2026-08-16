@@ -1,0 +1,54 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgcr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#151515"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </linearGradient>
+    <linearGradient id="candleUp" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ccff00"/>
+      <stop offset="100%" stop-color="#6b8000"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bgcr)"/>
+
+  <g opacity="0.08" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="120" x2="800" y2="120"/>
+    <line x1="0" y1="220" x2="800" y2="220"/>
+    <line x1="0" y1="320" x2="800" y2="320"/>
+    <line x1="0" y1="420" x2="800" y2="420"/>
+  </g>
+
+  <!-- Candlestick chart -->
+  <g>
+    <line x1="120" y1="260" x2="120" y2="340" stroke="#555" stroke-width="2"/>
+    <rect x="108" y="275" width="24" height="45" fill="#3a3a3a"/>
+    <line x1="180" y1="220" x2="180" y2="310" stroke="#ccff00" stroke-width="2"/>
+    <rect x="168" y="235" width="24" height="55" fill="url(#candleUp)"/>
+    <line x1="240" y1="240" x2="240" y2="330" stroke="#555" stroke-width="2"/>
+    <rect x="228" y="260" width="24" height="40" fill="#3a3a3a"/>
+    <line x1="300" y1="180" x2="300" y2="280" stroke="#ccff00" stroke-width="2"/>
+    <rect x="288" y="195" width="24" height="60" fill="url(#candleUp)"/>
+    <line x1="360" y1="150" x2="360" y2="240" stroke="#ccff00" stroke-width="2"/>
+    <rect x="348" y="165" width="24" height="50" fill="url(#candleUp)"/>
+    <line x1="420" y1="170" x2="420" y2="260" stroke="#555" stroke-width="2"/>
+    <rect x="408" y="185" width="24" height="45" fill="#3a3a3a"/>
+    <line x1="480" y1="110" x2="480" y2="210" stroke="#ccff00" stroke-width="2"/>
+    <rect x="468" y="125" width="24" height="60" fill="url(#candleUp)"/>
+  </g>
+
+  <!-- Trend line -->
+  <polyline points="100,320 180,260 240,290 300,220 360,190 420,215 480,140" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.4" stroke-dasharray="3 4"/>
+
+  <!-- Coin icons -->
+  <g transform="translate(560,90)">
+    <circle cx="45" cy="45" r="45" fill="#111111" stroke="#ccff00" stroke-width="2" opacity="0.9"/>
+    <text x="45" y="58" font-family="Arial, sans-serif" font-size="38" font-weight="900" fill="#ccff00" text-anchor="middle">₿</text>
+  </g>
+  <g transform="translate(660,160)">
+    <circle cx="35" cy="35" r="35" fill="#111111" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+    <text x="35" y="46" font-family="Arial, sans-serif" font-size="28" font-weight="900" fill="#ffffff" text-anchor="middle">Ξ</text>
+  </g>
+
+  <text x="90" y="60" font-family="Arial, sans-serif" font-size="28" font-weight="900" fill="#ffffff">CRYPTO TRACKER</text>
+  <text x="90" y="85" font-family="Arial, sans-serif" font-size="14" fill="#ccff00" letter-spacing="2">REAL-TIME PRICE MONITORING</text>
+</svg>

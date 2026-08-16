@@ -1,0 +1,44 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgs" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171717"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bgs)"/>
+
+  <!-- ticker tape -->
+  <g opacity="0.5" font-family="'Courier New', monospace" font-size="16" fill="#666">
+    <text x="40" y="50">AAPL +2.4%</text>
+    <text x="220" y="50" fill="#ccff00">TSLA +5.1%</text>
+    <text x="400" y="50">MSFT -0.8%</text>
+    <text x="580" y="50" fill="#ccff00">NFLX +1.2%</text>
+  </g>
+  <line x1="0" y1="70" x2="800" y2="70" stroke="#ffffff" opacity="0.1"/>
+
+  <!-- Line chart -->
+  <polyline points="80,340 150,300 220,330 290,250 360,270 430,190 500,220 570,150 640,180 700,120"
+            fill="none" stroke="#ccff00" stroke-width="3" opacity="0.9"/>
+  <polygon points="80,340 150,300 220,330 290,250 360,270 430,190 500,220 570,150 640,180 700,120 700,420 80,420"
+           fill="url(#areaFillS)" opacity="0.15"/>
+  <defs>
+    <linearGradient id="areaFillS" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ccff00"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <circle cx="700" cy="120" r="6" fill="#ccff00"/>
+
+  <!-- Buy / Sell buttons -->
+  <g transform="translate(560,330)">
+    <rect width="100" height="42" rx="8" fill="#ccff00" opacity="0.95"/>
+    <text x="50" y="28" font-family="Arial, sans-serif" font-size="16" font-weight="900" fill="#050505" text-anchor="middle">BUY</text>
+  </g>
+  <g transform="translate(670,330)">
+    <rect width="100" height="42" rx="8" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1.5"/>
+    <text x="50" y="28" font-family="Arial, sans-serif" font-size="16" font-weight="900" fill="#ffffff" text-anchor="middle" opacity="0.7">SELL</text>
+  </g>
+
+  <text x="80" y="140" font-family="Arial, sans-serif" font-size="26" font-weight="900" fill="#ffffff" opacity="0.9">STOCK TRADING</text>
+  <text x="580" y="410" font-family="Arial, sans-serif" font-size="14" fill="#666" letter-spacing="1">BUY / SELL SIMULATOR</text>
+</svg>

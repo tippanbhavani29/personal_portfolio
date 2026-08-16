@@ -1,0 +1,41 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#151515"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </linearGradient>
+    <filter id="glow4" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg4)"/>
+  <!-- stack of documents -->
+  <g>
+    <rect x="140" y="130" width="230" height="290" rx="8" fill="#111111" stroke="#ffffff" stroke-opacity="0.1" transform="rotate(-6 255 275)"/>
+    <rect x="170" y="110" width="230" height="290" rx="8" fill="#0d0d0d" stroke="#ffffff" stroke-opacity="0.15" transform="rotate(3 285 255)"/>
+    <rect x="150" y="100" width="230" height="290" rx="8" fill="#0c0c0c" stroke="#ffffff" stroke-opacity="0.2"/>
+    <g transform="translate(150,100)">
+      <rect x="24" y="30" width="140" height="10" rx="5" fill="#3a3a3a"/>
+      <rect x="24" y="52" width="182" height="6" rx="3" fill="#262626"/>
+      <rect x="24" y="68" width="182" height="6" rx="3" fill="#262626"/>
+      <rect x="24" y="84" width="130" height="6" rx="3" fill="#262626"/>
+      <rect x="24" y="112" width="182" height="6" rx="3" fill="#262626"/>
+      <rect x="24" y="128" width="182" height="6" rx="3" fill="#262626"/>
+      <rect x="24" y="144" width="100" height="6" rx="3" fill="#262626"/>
+      <!-- highlighted / matched lines -->
+      <rect x="24" y="172" width="182" height="8" rx="4" fill="#ccff00" opacity="0.55"/>
+      <rect x="24" y="190" width="140" height="8" rx="4" fill="#ccff00" opacity="0.35"/>
+    </g>
+  </g>
+  <!-- scanning beam + magnifier -->
+  <line x1="150" y1="250" x2="600" y2="250" stroke="#ccff00" stroke-width="2" opacity="0.5" filter="url(#glow4)"/>
+  <g transform="translate(560,330)">
+    <circle cx="0" cy="0" r="55" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.85"/>
+    <circle cx="0" cy="0" r="55" fill="none" stroke="#ccff00" stroke-width="3" stroke-dasharray="40 300" opacity="0.9"/>
+    <line x1="38" y1="38" x2="80" y2="80" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+    <path d="M -20 0 L -5 15 L 20 -15" fill="none" stroke="#ccff00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="150" y="60" font-family="Arial, sans-serif" font-size="26" font-weight="900" fill="#ffffff">AI RESUME SCREENING</text>
+  <text x="150" y="85" font-family="Arial, sans-serif" font-size="14" fill="#ccff00" letter-spacing="2">CANDIDATE RANKING</text>
+</svg>

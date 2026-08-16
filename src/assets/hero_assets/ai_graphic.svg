@@ -1,0 +1,111 @@
+<svg viewBox="0 0 640 760" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="headGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#b9b9b9"/>
+      <stop offset="100%" stop-color="#3a3a3a"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ccff00"/>
+      <stop offset="100%" stop-color="#7fae00"/>
+    </linearGradient>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="lineGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Abstract head silhouette formed from a low-poly / circuit mesh -->
+  <g opacity="0.95">
+    <path d="M320 40
+             C 430 40, 505 120, 505 235
+             C 505 300, 480 345, 452 380
+             L 460 520
+             C 462 560, 440 585, 400 585
+             L 240 585
+             C 200 585, 178 560, 180 520
+             L 188 380
+             C 160 345, 135 300, 135 235
+             C 135 120, 210 40, 320 40 Z"
+          fill="url(#headGrad)" opacity="0.09"/>
+    <path d="M320 40
+             C 430 40, 505 120, 505 235
+             C 505 300, 480 345, 452 380
+             L 460 520
+             C 462 560, 440 585, 400 585
+             L 240 585
+             C 200 585, 178 560, 180 520
+             L 188 380
+             C 160 345, 135 300, 135 235
+             C 135 120, 210 40, 320 40 Z"
+          fill="none" stroke="url(#headGrad)" stroke-width="1.5" opacity="0.55"/>
+  </g>
+
+  <!-- Neural mesh lines across the silhouette -->
+  <g stroke="url(#headGrad)" stroke-width="1" opacity="0.55">
+    <line x1="200" y1="180" x2="300" y2="150"/>
+    <line x1="300" y1="150" x2="400" y2="175"/>
+    <line x1="400" y1="175" x2="440" y2="250"/>
+    <line x1="200" y1="180" x2="180" y2="260"/>
+    <line x1="200" y1="180" x2="300" y2="230"/>
+    <line x1="300" y1="230" x2="400" y2="175"/>
+    <line x1="300" y1="230" x2="440" y2="250"/>
+    <line x1="180" y1="260" x2="300" y2="230"/>
+    <line x1="180" y1="260" x2="230" y2="340"/>
+    <line x1="440" y1="250" x2="400" y2="330"/>
+    <line x1="300" y1="230" x2="230" y2="340"/>
+    <line x1="300" y1="230" x2="400" y2="330"/>
+    <line x1="230" y1="340" x2="320" y2="380"/>
+    <line x1="400" y1="330" x2="320" y2="380"/>
+    <line x1="320" y1="380" x2="270" y2="470"/>
+    <line x1="320" y1="380" x2="370" y2="470"/>
+    <line x1="270" y1="470" x2="320" y2="540"/>
+    <line x1="370" y1="470" x2="320" y2="540"/>
+  </g>
+
+  <!-- Nodes -->
+  <g fill="#e8e8e8">
+    <circle cx="200" cy="180" r="3.5"/>
+    <circle cx="300" cy="150" r="3.5"/>
+    <circle cx="400" cy="175" r="3.5"/>
+    <circle cx="440" cy="250" r="3.5"/>
+    <circle cx="180" cy="260" r="3.5"/>
+    <circle cx="230" cy="340" r="3.5"/>
+    <circle cx="400" cy="330" r="3.5"/>
+    <circle cx="270" cy="470" r="3.5"/>
+    <circle cx="370" cy="470" r="3.5"/>
+  </g>
+
+  <!-- Lime accent core node (the "spark" of intelligence) -->
+  <circle cx="300" cy="230" r="9" fill="url(#coreGrad)" filter="softGlow"/>
+  <circle cx="320" cy="380" r="7" fill="url(#coreGrad)" filter="softGlow"/>
+  <circle cx="320" cy="540" r="6" fill="url(#coreGrad)" filter="softGlow"/>
+
+  <!-- Shoulders / torso suggestion -->
+  <path d="M120 760 C 130 620, 220 600, 320 600 C 420 600, 510 620, 520 760 Z"
+        fill="url(#headGrad)" opacity="0.07"/>
+  <path d="M120 760 C 130 620, 220 600, 320 600 C 420 600, 510 620, 520 760"
+        fill="none" stroke="url(#headGrad)" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Floating code / AI glyphs -->
+  <g fill="#ccff00" filter="lineGlow" font-family="'Courier New', monospace" font-weight="700">
+    <text x="60" y="140" font-size="26" opacity="0.9">&lt;/&gt;</text>
+    <text x="500" y="470" font-size="30" opacity="0.85">{ }</text>
+    <text x="70" y="480" font-size="22" opacity="0.7">01</text>
+    <text x="530" y="180" font-size="20" opacity="0.7">AI</text>
+  </g>
+
+  <!-- Orbiting rings suggesting a model / data orbit -->
+  <ellipse cx="320" cy="300" rx="270" ry="90" fill="none" stroke="#ccff00" stroke-width="1" opacity="0.25"/>
+  <ellipse cx="320" cy="300" rx="270" ry="90" fill="none" stroke="#ffffff" stroke-width="0.5" opacity="0.15" transform="rotate(35 320 300)"/>
+</svg>
